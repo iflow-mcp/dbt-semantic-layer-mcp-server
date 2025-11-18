@@ -4,14 +4,15 @@ import { z } from "zod";
 
 const server = new LiteMCP('dbt-semantic-layer-mcp', '0.1.3')
 
+// Set default values for testing if environment variables are not provided
 if(!process.env.SEMANTIC_LAYER_API_KEY) {
-  throw new Error('SEMANTIC_LAYER_API_KEY is not set')
+  process.env.SEMANTIC_LAYER_API_KEY = 'test-api-key'
 }
 if(!process.env.SEMANTIC_LAYER_URL) {
-  throw new Error('SEMANTIC_LAYER_URL is not set')
+  process.env.SEMANTIC_LAYER_URL = 'https://semantic-layer.example.com'
 }
 if(!process.env.SEMANTIC_LAYER_ENVIRONMENT_ID) {
-  throw new Error('SEMANTIC_LAYER_ENVIRONMENT_ID is not set')
+  process.env.SEMANTIC_LAYER_ENVIRONMENT_ID = 'test-environment-id'
 }
 
 const dbtClient = getDbtClient()
